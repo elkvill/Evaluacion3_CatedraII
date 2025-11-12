@@ -11,29 +11,60 @@ export type Personnel = {
   joinDate: string; 
 };
 
-export const evaluationCriteria = [
-  'goalCompliance',
-  'workQuality',
-  'punctuality',
-  'proactivity',
-  'customerService',
-  'teamwork',
-  'adaptability',
-  'resourceManagement'
-] as const;
+// Generic criterion type
+export type EvaluationCriterion = string;
 
-export type EvaluationCriterion = typeof evaluationCriteria[number];
-
-export const criteriaLabels: Record<EvaluationCriterion, string> = {
-  goalCompliance: 'Cumplimiento de Metas y KPIs',
-  workQuality: 'Calidad del Trabajo',
-  punctuality: 'Puntualidad y Asistencia',
-  proactivity: 'Proactividad e Iniciativa',
-  customerService: 'Servicio al Cliente',
-  teamwork: 'Trabajo en Equipo y Comunicación',
-  adaptability: 'Adaptabilidad al Cambio',
-  resourceManagement: 'Manejo de Recursos'
+// Role-specific criteria
+export const cashierCriteria = {
+  transactionHandling: 'Manejo de Transacciones (Velocidad y Precisión)',
+  upsellGoals: 'Cumplimiento de Metas de Venta Sugerida',
+  cashBalancing: 'Conteo y Cuadre de Caja (Nivel de Error)',
+  promoKnowledge: 'Conocimiento de Promociones Vigentes',
+  customerProtocol: 'Protocolo de Servicio al Cliente en el punto de venta',
 };
+
+export const cleaningCriteria = {
+  areaCoverage: 'Cobertura y Profundidad de Áreas Asignadas',
+  supplyUsage: 'Uso Eficiente de Insumos y Equipos',
+  scheduleAdherence: 'Adherencia a Calendarios de Mantenimiento',
+  damageReporting: 'Reporte de Daños o Necesidades de Reparación',
+  toolOrganization: 'Organización y almacenamiento de herramientas',
+};
+
+export const warehouseCriteria = {
+  dispatchSpeed: 'Velocidad y Precisión en Despacho de Pedidos',
+  inventoryControl: 'Control de Inventario (Exactitud del conteo)',
+  merchandiseRotation: 'Organización y Rotación de Mercancía (PEPS/FIFO)',
+  equipmentHandling: 'Manejo de Equipos de Carga y Seguridad',
+  supplierReception: 'Recepción y Verificación de Proveedores',
+};
+
+export const allCriteria: Record<string, Record<string, string>> = {
+  Cajero: cashierCriteria,
+  'Cajero Principal': cashierCriteria,
+  'Personal de Limpieza': cleaningCriteria,
+  'Supervisora de Limpieza': cleaningCriteria,
+  Almacenista: warehouseCriteria,
+  'Operario de Almacén': warehouseCriteria,
+  'Jefe de Almacén': warehouseCriteria,
+};
+
+export function getCriteriaForPosition(position: string): Record<string, string> | null {
+  for (const key in allCriteria) {
+    if (position.includes(key) || key.includes(position)) {
+      return allCriteria[key];
+    }
+  }
+  // Default criteria for other roles like "Gerente de Ventas"
+  return {
+    goalCompliance: 'Cumplimiento de Metas y KPIs',
+    workQuality: 'Calidad del Trabajo',
+    punctuality: 'Puntualidad y Asistencia',
+    proactivity: 'Proactividad e Iniciativa',
+    teamwork: 'Trabajo en Equipo y Comunicación',
+  };
+}
+
 
 export type Evaluation = {
   id: string;
@@ -43,6 +74,8 @@ export type Evaluation = {
   date: string;
   scores: Record<EvaluationCriterion, number>;
   averageScore: number;
+  comments: string;
+  criteria: Record<string, string>;
 };
 
 export type Announcement = {

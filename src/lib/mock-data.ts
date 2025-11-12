@@ -1,4 +1,4 @@
-import { Personnel, Evaluation, Announcement, EvaluationCriterion, evaluationCriteria } from '@/types';
+import { Personnel, Evaluation, Announcement, EvaluationCriterion, getCriteriaForPosition } from '@/types';
 
 const today = new Date();
 const formatDate = (date: Date) => date.toISOString().split('T')[0];
@@ -13,21 +13,24 @@ export const MOCK_PERSONNEL: Personnel[] = [
   { id: '7', name: 'Sofía Rojas', avatarUrl: 'https://picsum.photos/seed/7/200/200', position: 'Gerente de Ventas', department: 'Ventas', joinDate: '2019-02-10' },
 ];
 
-const generateRandomScores = (): Record<EvaluationCriterion, number> => {
+const generateRandomScores = (criteria: Record<string, string>): Record<EvaluationCriterion, number> => {
   const scores = {} as Record<EvaluationCriterion, number>;
-  evaluationCriteria.forEach(criterion => {
-    scores[criterion] = Math.floor(Math.random() * 5) + 1;
+  Object.keys(criteria).forEach(key => {
+    scores[key] = Math.floor(Math.random() * 5) + 1;
   });
   return scores;
 };
 
 const calculateAverage = (scores: Record<EvaluationCriterion, number>): number => {
-  const total = Object.values(scores).reduce((sum, score) => sum + score, 0);
-  return parseFloat((total / Object.keys(scores).length).toFixed(2));
+  const scoreValues = Object.values(scores);
+  if(scoreValues.length === 0) return 0;
+  const total = scoreValues.reduce((sum, score) => sum + score, 0);
+  return parseFloat((total / scoreValues.length).toFixed(2));
 };
 
 const createEvaluation = (personnel: Personnel, index: number): Evaluation => {
-  const scores = generateRandomScores();
+  const criteria = getCriteriaForPosition(personnel.position) ?? {};
+  const scores = generateRandomScores(criteria);
   const averageScore = calculateAverage(scores);
   const date = new Date();
   date.setDate(today.getDate() - (index * 15 + 5));
@@ -40,10 +43,12 @@ const createEvaluation = (personnel: Personnel, index: number): Evaluation => {
     date: formatDate(date),
     scores,
     averageScore,
+    comments: 'Desempeño consistente con las expectativas del puesto. Se recomienda seguir desarrollando habilidades de liderazgo.',
+    criteria,
   };
 };
 
-export let MOCK_EVALUATIONS: Evaluation[] = MOCK_PERSONNEL.flatMap(p => [createEvaluation(p, 1), createEvaluation(p, 2)]);
+export let MOCK_EVALUATIONS: Evaluation[] = MOCK_PERSONNEL.flatMap(p => [createEvaluation(p, 1), createEvaluation(p, 2)]).filter(e => Object.keys(e.criteria).length > 0);
 
 
 export const MOCK_ANNOUNCEMENTS: Announcement[] = [
