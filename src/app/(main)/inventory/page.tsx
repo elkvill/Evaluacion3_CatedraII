@@ -29,6 +29,7 @@ import {
     AlertDialogFooter,
     AlertDialogHeader,
     AlertDialogTitle,
+    AlertDialogTrigger,
   } from "@/components/ui/alert-dialog"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from "@/components/ui/button";
@@ -110,7 +111,7 @@ export default function InventoryPage() {
   const onProductSubmit = (values: z.infer<typeof productSchema>) => {
     if (editingProduct) {
       const updatedProducts = inventory.map(p => p.id === editingProduct.id ? { ...p, ...values } : p);
-      setInventory(updatedProducts);
+      setInventory(updatedProducts as InventoryProduct[]);
       toast({ title: "Producto actualizado", description: "El producto ha sido actualizado exitosamente." });
     } else {
       const newProduct: InventoryProduct = {
