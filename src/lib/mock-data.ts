@@ -1,4 +1,4 @@
-import { Personnel, Evaluation, Announcement, EvaluationCriteria, Department } from '@/types';
+import { Personnel, Evaluation, Announcement, EvaluationCriterion, evaluationCriteria } from '@/types';
 
 const today = new Date();
 const formatDate = (date: Date) => date.toISOString().split('T')[0];
@@ -13,17 +13,15 @@ export const MOCK_PERSONNEL: Personnel[] = [
   { id: '7', name: 'Sofía Rojas', avatarUrl: 'https://picsum.photos/seed/7/200/200', position: 'Gerente de Ventas', department: 'Ventas', joinDate: '2019-02-10' },
 ];
 
-const criteria: EvaluationCriteria[] = ['punctuality', 'proactivity', 'teamwork', 'communication', 'competency'];
-
-const generateRandomScores = (): Record<EvaluationCriteria, number> => {
-  const scores = {} as Record<EvaluationCriteria, number>;
-  criteria.forEach(criterion => {
+const generateRandomScores = (): Record<EvaluationCriterion, number> => {
+  const scores = {} as Record<EvaluationCriterion, number>;
+  evaluationCriteria.forEach(criterion => {
     scores[criterion] = Math.floor(Math.random() * 5) + 1;
   });
   return scores;
 };
 
-const calculateAverage = (scores: Record<EvaluationCriteria, number>): number => {
+const calculateAverage = (scores: Record<EvaluationCriterion, number>): number => {
   const total = Object.values(scores).reduce((sum, score) => sum + score, 0);
   return parseFloat((total / Object.keys(scores).length).toFixed(2));
 };
@@ -31,7 +29,7 @@ const calculateAverage = (scores: Record<EvaluationCriteria, number>): number =>
 const createEvaluation = (personnel: Personnel, index: number): Evaluation => {
   const scores = generateRandomScores();
   const averageScore = calculateAverage(scores);
-  const date = new Date(today);
+  const date = new Date();
   date.setDate(today.getDate() - (index * 15 + 5));
 
   return {
@@ -45,7 +43,7 @@ const createEvaluation = (personnel: Personnel, index: number): Evaluation => {
   };
 };
 
-export const MOCK_EVALUATIONS: Evaluation[] = MOCK_PERSONNEL.flatMap(p => [createEvaluation(p, 1), createEvaluation(p, 2)]);
+export let MOCK_EVALUATIONS: Evaluation[] = MOCK_PERSONNEL.flatMap(p => [createEvaluation(p, 1), createEvaluation(p, 2)]);
 
 
 export const MOCK_ANNOUNCEMENTS: Announcement[] = [
@@ -54,20 +52,25 @@ export const MOCK_ANNOUNCEMENTS: Announcement[] = [
         title: 'Reunión General Trimestral',
         content: 'Recordatorio: La reunión general de este trimestre será el próximo viernes a las 10:00 AM en la sala de conferencias principal. La asistencia es obligatoria.',
         author: 'Dirección',
-        date: formatDate(new Date(today.setDate(today.getDate() - 2))),
+        date: formatDate(new Date(new Date().setDate(today.getDate() - 2))),
     },
     {
         id: '2',
         title: 'Actualización de Políticas de Trabajo Remoto',
         content: 'Se han actualizado las políticas de trabajo remoto. Por favor, revisen el documento compartido por correo electrónico y confirmen de recibido.',
         author: 'Recursos Humanos',
-        date: formatDate(new Date(today.setDate(today.getDate() - 5))),
+        date: formatDate(new Date(new Date().setDate(today.getDate() - 5))),
     },
     {
         id: '3',
         title: 'Celebración de Fin de Año',
         content: '¡Están todos invitados a nuestra celebración de fin de año! Será el 15 de Diciembre en el Salón Imperial. Más detalles próximamente.',
         author: 'Comité de Eventos',
-        date: formatDate(new Date(today.setDate(today.getDate() - 10))),
+        date: formatDate(new Date(new Date().setDate(today.getDate() - 10))),
     },
 ];
+
+// Function to update evaluations, useful for forms
+export const updateEvaluations = (newEvaluations: Evaluation[]) => {
+  MOCK_EVALUATIONS = newEvaluations;
+};

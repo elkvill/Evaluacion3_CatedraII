@@ -11,7 +11,29 @@ export type Personnel = {
   joinDate: string; 
 };
 
-export type EvaluationCriteria = 'punctuality' | 'proactivity' | 'teamwork' | 'communication' | 'competency';
+export const evaluationCriteria = [
+  'goalCompliance',
+  'workQuality',
+  'punctuality',
+  'proactivity',
+  'customerService',
+  'teamwork',
+  'adaptability',
+  'resourceManagement'
+] as const;
+
+export type EvaluationCriterion = typeof evaluationCriteria[number];
+
+export const criteriaLabels: Record<EvaluationCriterion, string> = {
+  goalCompliance: 'Cumplimiento de Metas y KPIs',
+  workQuality: 'Calidad del Trabajo',
+  punctuality: 'Puntualidad y Asistencia',
+  proactivity: 'Proactividad e Iniciativa',
+  customerService: 'Servicio al Cliente',
+  teamwork: 'Trabajo en Equipo y Comunicación',
+  adaptability: 'Adaptabilidad al Cambio',
+  resourceManagement: 'Manejo de Recursos'
+};
 
 export type Evaluation = {
   id: string;
@@ -19,7 +41,7 @@ export type Evaluation = {
   personnelName: string;
   evaluator: string;
   date: string;
-  scores: Record<EvaluationCriteria, number>;
+  scores: Record<EvaluationCriterion, number>;
   averageScore: number;
 };
 

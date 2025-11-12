@@ -10,42 +10,28 @@ import {
   Tooltip,
 } from "recharts"
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card"
-import type { Evaluation, EvaluationCriteria } from "@/types"
+import type { Evaluation, EvaluationCriterion } from "@/types"
+import { evaluationCriteria, criteriaLabels } from "@/types"
 
 interface AveragePerformanceChartProps {
   evaluations: Evaluation[]
 }
 
-const criteriaLabels: Record<EvaluationCriteria, string> = {
-  punctuality: 'Puntualidad',
-  proactivity: 'Proactividad',
-  teamwork: 'Trabajo en Equipo',
-  communication: 'Comunicación',
-  competency: 'Competencia',
-};
-
 export function AveragePerformanceChart({ evaluations }: AveragePerformanceChartProps) {
-  const criteriaTotals: Record<EvaluationCriteria, number> = {
-    punctuality: 0,
-    proactivity: 0,
-    teamwork: 0,
-    communication: 0,
-    competency: 0,
-  };
+  const criteriaTotals: Record<EvaluationCriterion, number> = Object.fromEntries(
+    evaluationCriteria.map(c => [c, 0])
+  ) as Record<EvaluationCriterion, number>;
 
   evaluations.forEach(ev => {
     for (const key in ev.scores) {
-      criteriaTotals[key as EvaluationCriteria] += ev.scores[key as EvaluationCriteria];
+        if(evaluationCriteria.includes(key as EvaluationCriterion)){
+            criteriaTotals[key as EvaluationCriterion] += ev.scores[key as EvaluationCriterion];
+        }
     }
   });
 
-  const uniquePersonnelIds = new Set(evaluations.map(e => e.personnelId));
-  const numPersonnel = uniquePersonnelIds.size > 0 ? uniquePersonnelIds.size : 1;
-  const numEvalsPerPerson = evaluations.length / numPersonnel;
-
-
-  const chartData = Object.keys(criteriaTotals).map(key => {
-    const criterionKey = key as EvaluationCriteria;
+  const chartData = evaluationCriteria.map(key => {
+    const criterionKey = key as EvaluationCriterion;
     const average = evaluations.length > 0 ? parseFloat((criteriaTotals[criterionKey] / evaluations.length).toFixed(2)) : 0;
     return {
       criterion: criteriaLabels[criterionKey],
@@ -63,7 +49,7 @@ export function AveragePerformanceChart({ evaluations }: AveragePerformanceChart
         <ResponsiveContainer width="100%" height={300}>
           <RadarChart cx="50%" cy="50%" outerRadius="80%" data={chartData}>
             <PolarGrid />
-            <PolarAngleAxis dataKey="criterion" fontSize={12} />
+            <PolarAngleAxis dataKey="criterion" fontSize={11} tickFormatter={(value) => value.length > 15 ? `${value.substring(0, 15)}...` : value}/>
             <PolarRadiusAxis angle={30} domain={[0, 5]} fontSize={10} />
             <Tooltip
               content={({ active, payload }) => {
