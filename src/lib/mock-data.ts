@@ -1,4 +1,4 @@
-import { Personnel, Evaluation, Announcement, EvaluationCriterion, getCriteriaForPosition } from '@/types';
+import { Personnel, Evaluation, Announcement, EvaluationCriterion, getCriteriaForPosition, QuarterlySale } from '@/types';
 
 const today = new Date();
 const formatDate = (date: Date) => date.toISOString().split('T')[0];
@@ -74,6 +74,20 @@ export const MOCK_ANNOUNCEMENTS: Announcement[] = [
         date: formatDate(new Date(new Date().setDate(today.getDate() - 10))),
     },
 ];
+
+export const MOCK_SALES_DATA: QuarterlySale[] = [
+  // Ana Morales (Cajero Principal)
+  { personnelId: '1', personnelName: 'Ana Morales', year: 2023, quarter: 'Q1', sales: 25000 },
+  { personnelId: '1', personnelName: 'Ana Morales', year: 2023, quarter: 'Q2', sales: 28000 },
+  { personnelId: '1', personnelName: 'Ana Morales', year: 2023, quarter: 'Q3', sales: 32000 },
+  { personnelId: '1', personnelName: 'Ana Morales', year: 2023, quarter: 'Q4', sales: 35000 },
+  // Jorge Núñez (Cajero)
+  { personnelId: '4', personnelName: 'Jorge Núñez', year: 2023, quarter: 'Q1', sales: 18000 },
+  { personnelId: '4', personnelName: 'Jorge Núñez', year: 2023, quarter: 'Q2', sales: 21000 },
+  { personnelId: '4', personnelName: 'Jorge Núñez', year: 2023, quarter: 'Q3', sales: 19000 },
+  { personnelId: '4', personnelName: 'Jorge Núñez', year: 2023, quarter: 'Q4', sales: 24000 },
+];
+
 
 // Function to update evaluations, useful for forms
 export const updateEvaluations = (newEvaluations: Evaluation[]) => {

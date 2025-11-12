@@ -93,3 +93,11 @@ export type UserProfile = {
   photoURL: string | null;
   role: 'Gerente';
 };
+
+export type QuarterlySale = {
+  personnelId: string;
+  personnelName: string;
+  year: number;
+  quarter: 'Q1' | 'Q2' | 'Q3' | 'Q4';
+  sales: number;
+};
