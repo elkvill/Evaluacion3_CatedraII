@@ -1,0 +1,73 @@
+import { Personnel, Evaluation, Announcement, EvaluationCriteria } from '@/types';
+
+const today = new Date();
+const formatDate = (date: Date) => date.toISOString().split('T')[0];
+
+export const MOCK_PERSONNEL: Personnel[] = [
+  { id: '1', name: 'Ana Morales', avatarUrl: 'https://picsum.photos/seed/1/200/200', position: 'Gerente de Ventas', department: 'Ventas', joinDate: '2020-01-15' },
+  { id: '2', name: 'Luis Jiménez', avatarUrl: 'https://picsum.photos/seed/2/200/200', position: 'Analista de Marketing', department: 'Marketing', joinDate: '2021-03-22' },
+  { id: '3', name: 'Carla Solís', avatarUrl: 'https://picsum.photos/seed/3/200/200', position: 'Desarrollador Senior', department: 'TI', joinDate: '2019-07-30' },
+  { id: '4', name: 'Jorge Núñez', avatarUrl: 'https://picsum.photos/seed/4/200/200', position: 'Soporte Técnico', department: 'TI', joinDate: '2022-11-01' },
+  { id: '5', name: 'Elena Campos', avatarUrl: 'https://picsum.photos/seed/5/200/200', position: 'Diseñadora UX/UI', department: 'Diseño', joinDate: '2021-08-12' },
+  { id: '6', name: 'Marcos Peña', avatarUrl: 'https://picsum.photos/seed/6/200/200', position: 'Contador Principal', department: 'Finanzas', joinDate: '2018-05-20' },
+  { id: '7', name: 'Sofía Rojas', avatarUrl: 'https://picsum.photos/seed/7/200/200', position: 'Gerente de Proyectos', department: 'Operaciones', joinDate: '2019-02-10' },
+];
+
+const criteria: EvaluationCriteria[] = ['punctuality', 'proactivity', 'teamwork', 'communication', 'competency'];
+
+const generateRandomScores = (): Record<EvaluationCriteria, number> => {
+  const scores = {} as Record<EvaluationCriteria, number>;
+  criteria.forEach(criterion => {
+    scores[criterion] = Math.floor(Math.random() * 5) + 1;
+  });
+  return scores;
+};
+
+const calculateAverage = (scores: Record<EvaluationCriteria, number>): number => {
+  const total = Object.values(scores).reduce((sum, score) => sum + score, 0);
+  return parseFloat((total / Object.keys(scores).length).toFixed(2));
+};
+
+const createEvaluation = (personnel: Personnel, index: number): Evaluation => {
+  const scores = generateRandomScores();
+  const averageScore = calculateAverage(scores);
+  const date = new Date(today);
+  date.setDate(today.getDate() - (index * 15 + 5));
+
+  return {
+    id: `${personnel.id}-${index}`,
+    personnelId: personnel.id,
+    personnelName: personnel.name,
+    evaluator: 'Ricardo Mendoza',
+    date: formatDate(date),
+    scores,
+    averageScore,
+  };
+};
+
+export const MOCK_EVALUATIONS: Evaluation[] = MOCK_PERSONNEL.flatMap(p => [createEvaluation(p, 1), createEvaluation(p, 2)]);
+
+
+export const MOCK_ANNOUNCEMENTS: Announcement[] = [
+    {
+        id: '1',
+        title: 'Reunión General Trimestral',
+        content: 'Recordatorio: La reunión general de este trimestre será el próximo viernes a las 10:00 AM en la sala de conferencias principal. La asistencia es obligatoria.',
+        author: 'Dirección',
+        date: formatDate(new Date(today.setDate(today.getDate() - 2))),
+    },
+    {
+        id: '2',
+        title: 'Actualización de Políticas de Trabajo Remoto',
+        content: 'Se han actualizado las políticas de trabajo remoto. Por favor, revisen el documento compartido por correo electrónico y confirmen de recibido.',
+        author: 'Recursos Humanos',
+        date: formatDate(new Date(today.setDate(today.getDate() - 5))),
+    },
+    {
+        id: '3',
+        title: 'Celebración de Fin de Año',
+        content: '¡Están todos invitados a nuestra celebración de fin de año! Será el 15 de Diciembre en el Salón Imperial. Más detalles próximamente.',
+        author: 'Comité de Eventos',
+        date: formatDate(new Date(today.setDate(today.getDate() - 10))),
+    },
+];

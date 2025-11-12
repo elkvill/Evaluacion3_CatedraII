@@ -1,0 +1,11 @@
+// This page will be created in a subsequent step.
+"use client"
+import React from 'react'
+
+export default function EvaluationsPagePlaceholder() {
+  return (
+    <div>
+      {/* The full evaluations feature will be implemented here. */}
+    </div>
+  )
+}
