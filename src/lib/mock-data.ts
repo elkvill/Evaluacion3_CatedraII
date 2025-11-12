@@ -1,4 +1,4 @@
-import { Personnel, Evaluation, Announcement, EvaluationCriterion, getCriteriaForPosition, QuarterlySale, InventoryProduct, QuickSale } from '@/types';
+import { Personnel, Evaluation, EvaluationCriterion, getCriteriaForPosition, QuarterlySale, InventoryProduct, QuickSale } from '@/types';
 
 const today = new Date();
 const formatDate = (date: Date) => date.toISOString().split('T')[0];
@@ -49,31 +49,6 @@ const createEvaluation = (personnel: Personnel, index: number): Evaluation => {
 };
 
 export let MOCK_EVALUATIONS: Evaluation[] = MOCK_PERSONNEL.flatMap(p => [createEvaluation(p, 1), createEvaluation(p, 2)]).filter(e => Object.keys(e.criteria).length > 0);
-
-
-export const MOCK_ANNOUNCEMENTS: Announcement[] = [
-    {
-        id: '1',
-        title: 'Reunión General Trimestral',
-        content: 'Recordatorio: La reunión general de este trimestre será el próximo viernes a las 10:00 AM en la sala de conferencias principal. La asistencia es obligatoria.',
-        author: 'Dirección',
-        date: formatDate(new Date(new Date().setDate(today.getDate() - 2))),
-    },
-    {
-        id: '2',
-        title: 'Actualización de Políticas de Trabajo Remoto',
-        content: 'Se han actualizado las políticas de trabajo remoto. Por favor, revisen el documento compartido por correo electrónico y confirmen de recibido.',
-        author: 'Recursos Humanos',
-        date: formatDate(new Date(new Date().setDate(today.getDate() - 5))),
-    },
-    {
-        id: '3',
-        title: 'Celebración de Fin de Año',
-        content: '¡Están todos invitados a nuestra celebración de fin de año! Será el 15 de Diciembre en el Salón Imperial. Más detalles próximamente.',
-        author: 'Comité de Eventos',
-        date: formatDate(new Date(new Date().setDate(today.getDate() - 10))),
-    },
-];
 
 export const MOCK_SALES_DATA: QuarterlySale[] = [
   // Ana Morales (Cajero Principal)

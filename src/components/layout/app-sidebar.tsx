@@ -16,7 +16,6 @@ import {
   LayoutDashboard,
   Users,
   ClipboardCheck,
-  Megaphone,
   Building,
   LogOut,
   Boxes,
@@ -38,7 +37,6 @@ const menuItems = [
   { href: "/personnel", label: "Personal", icon: Users },
   { href: "/evaluations", label: "Evaluaciones", icon: ClipboardCheck },
   { href: "/inventory", label: "Inventario", icon: Boxes },
-  { href: "/announcements", label: "Anuncios", icon: Megaphone },
 ]
 
 export function AppSidebar() {

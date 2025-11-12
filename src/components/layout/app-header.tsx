@@ -11,7 +11,6 @@ export function AppHeader() {
     if (pathname.startsWith("/personnel")) return "Gestión de Personal";
     if (pathname.startsWith("/evaluations")) return "Evaluaciones de Desempeño";
     if (pathname.startsWith("/inventory")) return "Inventario Rápido";
-    if (pathname.startsWith("/announcements")) return "Anuncios Internos";
     return "ManagerPro HQ";
   };
 

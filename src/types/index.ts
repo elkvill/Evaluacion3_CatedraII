@@ -78,14 +78,6 @@ export type Evaluation = {
   criteria: Record<string, string>;
 };
 
-export type Announcement = {
-  id:string;
-  title: string;
-  content: string;
-  author: string;
-  date: string;
-};
-
 export type UserProfile = {
   uid: string;
   email: string | null;
