@@ -58,8 +58,8 @@ export function AppSidebar() {
         <div className="flex items-center gap-2">
           <Building className="size-8 text-primary" />
           <div className="flex flex-col">
-            <h2 className="text-lg font-semibold tracking-tight text-foreground">
-              ManagerPro HQ
+            <h2 className="text-sm font-semibold tracking-tight text-foreground">
+              Gestion de Casa Comercial
             </h2>
           </div>
         </div>

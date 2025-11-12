@@ -4,7 +4,7 @@ import { AuthProvider } from '@/context/auth-context';
 import { Toaster } from "@/components/ui/toaster"
 
 export const metadata: Metadata = {
-  title: 'ManagerPro HQ',
+  title: 'Gestion de una casa comercial',
   description: 'Aplicación gerencial para casas comerciales.',
 };
 
