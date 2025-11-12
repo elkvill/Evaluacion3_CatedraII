@@ -1,4 +1,4 @@
-import { Personnel, Evaluation, Announcement, EvaluationCriterion, getCriteriaForPosition, QuarterlySale } from '@/types';
+import { Personnel, Evaluation, Announcement, EvaluationCriterion, getCriteriaForPosition, QuarterlySale, InventoryProduct, QuickSale } from '@/types';
 
 const today = new Date();
 const formatDate = (date: Date) => date.toISOString().split('T')[0];
@@ -93,3 +93,23 @@ export const MOCK_SALES_DATA: QuarterlySale[] = [
 export const updateEvaluations = (newEvaluations: Evaluation[]) => {
   MOCK_EVALUATIONS = newEvaluations;
 };
+
+
+export let MOCK_INVENTORY: InventoryProduct[] = [
+    { id: 'prod-001', productName: 'Laptop Gamer Alienware', sku: 'ALIEN-X17-R2', currentStock: 15, minStock: 5 },
+    { id: 'prod-002', productName: 'Monitor Curvo Samsung 49"', sku: 'SAM-ODYS-G9', currentStock: 8, minStock: 10 },
+    { id: 'prod-003', productName: 'Teclado Mecánico Corsair', sku: 'COR-K95-RGB', currentStock: 30, minStock: 15 },
+    { id: 'prod-004', productName: 'Mouse inalámbrico Logitech', sku: 'LOG-MX-M3', currentStock: 50, minStock: 20 },
+    { id: 'prod-005', productName: 'Silla Gamer Secretlab', sku: 'SEC-TITAN-EVO', currentStock: 4, minStock: 5 },
+];
+
+export let MOCK_QUICK_SALES: QuickSale[] = [
+    { id: 'sale-001', productId: 'prod-001', productName: 'Laptop Gamer Alienware', quantity: 2, saleDate: formatDate(new Date(new Date().setDate(today.getDate() - 1))) },
+    { id: 'sale-002', productId: 'prod-003', productName: 'Teclado Mecánico Corsair', quantity: 5, saleDate: formatDate(new Date(new Date().setDate(today.getDate() - 2))) },
+    { id: 'sale-003', productId: 'prod-004', productName: 'Mouse inalámbrico Logitech', quantity: 10, saleDate: formatDate(new Date(new Date().setDate(today.getDate() - 3))) },
+    { id: 'sale-004', productId: 'prod-001', productName: 'Laptop Gamer Alienware', quantity: 1, saleDate: formatDate(new Date(new Date().setDate(today.getDate() - 5))) },
+    { id: 'sale-005', productId: 'prod-005', productName: 'Silla Gamer Secretlab', quantity: 3, saleDate: formatDate(new Date(new Date().setDate(today.getDate() - 7))) },
+    { id: 'sale-006', productId: 'prod-002', productName: 'Monitor Curvo Samsung 49"', quantity: 1, saleDate: formatDate(new Date(new Date().setDate(today.getDate() - 8))) },
+    { id: 'sale-007', productId: 'prod-003', productName: 'Teclado Mecánico Corsair', quantity: 3, saleDate: formatDate(new Date(new Date().setDate(today.getDate() - 10))) },
+    { id: 'sale-008', productId: 'prod-004', productName: 'Mouse inalámbrico Logitech', quantity: 8, saleDate: formatDate(new Date(new Date().setDate(today.getDate() - 12))) },
+];

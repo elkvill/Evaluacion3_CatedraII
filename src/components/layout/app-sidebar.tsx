@@ -19,6 +19,7 @@ import {
   Megaphone,
   Building,
   LogOut,
+  Boxes,
 } from "lucide-react"
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
 import { useAuth } from "@/hooks/use-auth"
@@ -36,6 +37,7 @@ const menuItems = [
   { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
   { href: "/personnel", label: "Personal", icon: Users },
   { href: "/evaluations", label: "Evaluaciones", icon: ClipboardCheck },
+  { href: "/inventory", label: "Inventario", icon: Boxes },
   { href: "/announcements", label: "Anuncios", icon: Megaphone },
 ]
 

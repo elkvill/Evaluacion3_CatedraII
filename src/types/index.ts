@@ -101,3 +101,19 @@ export type QuarterlySale = {
   quarter: 'Q1' | 'Q2' | 'Q3' | 'Q4';
   sales: number;
 };
+
+export type InventoryProduct = {
+  id: string;
+  productName: string;
+  sku: string;
+  currentStock: number;
+  minStock: number;
+};
+
+export type QuickSale = {
+  id: string;
+  productId: string;
+  productName: string;
+  quantity: number;
+  saleDate: string;
+};
