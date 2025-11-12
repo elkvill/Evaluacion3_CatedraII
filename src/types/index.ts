@@ -1,9 +1,13 @@
+export type Department = "Caja" | "Almacén" | "Limpieza" | "Ventas" | "Marketing" | "TI" | "Diseño" | "Finanzas" | "Operaciones";
+
+export const departmentOptions: Department[] = ["Caja", "Almacén", "Limpieza", "Ventas", "Marketing", "TI", "Diseño", "Finanzas", "Operaciones"];
+
 export type Personnel = {
   id: string;
   name: string;
   avatarUrl: string;
   position: string;
-  department: string;
+  department: Department;
   joinDate: string; 
 };
 
